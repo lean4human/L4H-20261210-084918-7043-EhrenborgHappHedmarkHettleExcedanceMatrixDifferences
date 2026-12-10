@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-084918-7043-EhrenborgHappHedmarkHettleExcedanceMatrixDifferences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a,b$ be the generators of $\\mathbb{Z}\\langle a,b\\rangle/(ba-ab-a-b)$. For nonnegative integers $m,n$, let $E(m,n)$ be the sum of all words containing exactly $m$ copies of $a$ and $n$ copies of $b$. The entry $c^{m,n}_{i,j}$ of the excedance matrix $M(m,n)$ is the coefficient of $a^i b^j$ in the ordered basis expansion of $E(m,n)$.\n\nOn $\\mathbb{Q}[s,t,X,Y]$ put $\\Delta_X f=f(s,t,X+1,Y)-f(s,t,X,Y)$ and $\\Delta_Y f=f(s,t,X,Y+1)-f(s,t,X,Y)$. Define\n$$\nD_{s,t} f=(sX+tY)f+\\frac{X+Y}{2}\\bigl(s\\Delta_Y f+t\\Delta_X f\\bigr).\n$$\nIs it true that every entry of every excedance matrix is given by\n$$\nc^{m,n}_{i,j}=[X^iY^j s^m t^n]\\,D_{s,t}^{\\,m+n}(1)\n\\qquad(0\\le i\\le m,\\ 0\\le j\\le n)?\n$$\nHere the brackets extract the coefficient of the indicated monomial.",
+          "title": "Two forward differences for the excedance matrix (Ehrenborg et al., Question 9.10)",
+          "value": "A finite iteration of the two unit differences gives the coefficient of each ordered monomial, including entries outside the rightmost column."
+        },
+        "zh": {
+          "statement": "设 $a,b$ 是代数 $\\mathbb{Z}\\langle a,b\\rangle/(ba-ab-a-b)$ 的生成元。对任意非负整数 $m,n$，令 $E(m,n)$ 为恰含 $m$ 个 $a$ 和 $n$ 个 $b$ 的所有词之和。将 $E(m,n)$ 按有序基展开，其中 $a^i b^j$ 的系数 $c^{m,n}_{i,j}$ 是超位矩阵 $M(m,n)$ 的第 $(i,j)$ 项。\n\n在 $\\mathbb{Q}[s,t,X,Y]$ 上令 $\\Delta_X f=f(s,t,X+1,Y)-f(s,t,X,Y)$，$\\Delta_Y f=f(s,t,X,Y+1)-f(s,t,X,Y)$。定义\n$$\nD_{s,t} f=(sX+tY)f+\\frac{X+Y}{2}\\bigl(s\\Delta_Y f+t\\Delta_X f\\bigr).\n$$\n任意超位矩阵的每一项是否都满足\n$$\nc^{m,n}_{i,j}=[X^iY^j s^m t^n]\\,D_{s,t}^{\\,m+n}(1)\n\\qquad(0\\le i\\le m,\\ 0\\le j\\le n)?\n$$\n方括号表示提取指定单项式的系数。",
+          "title": "超位矩阵的二元前向差分公式（Ehrenborg 等，第 9.10 问）",
+          "value": "有限次迭代两个单位前向差分，即可取得每个有序单项式的系数，包括最右列以外的矩阵项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Richard Ehrenborg",
+          "Alex Happ",
+          "Dustin Hedmark",
+          "Cyrus Hettle"
+        ],
+        "locator": "Question 9.10, printed p. 22 (PDF p. 22). The quotient is equation (8.1) on p. 18 and its matrix is Definition 8.1 on p. 19.",
+        "path": "README.md",
+        "prior_credit": "Ehrenborg, Happ, Hedmark and Hettle posed Question 9.10 and proved the one-variable rightmost-column formula in Theorem 2.6 and Proposition 8.4. Carlitz and Scoville gave an equivalent coefficient generating function in 1975. The fixed TrureTuring archive gives the averaged two-difference construction and a written proof. Its Lean theorem matrix_entry covers every admissible row and column for all nonnegative m and n.",
+        "revision": "913c93534bf4772c367a42674cc03fd378d54b01",
+        "sha256": "ad806a5435bd73dec538bfe6bdf08e1fe7fe5fb4e517066bc9e2c3ffd7335704"
+      },
+      "state": "preparing",
+      "target_digest": "17aae06330d38bdcbad396ea8a48e5fdf430ce24ed6df63a026cea5f58528b4f"
+    }
+  }
 }
