@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a,b$ be the generators of $\\mathbb{Z}\\langle a,b\\rangle/(ba-ab-a-b)$.",
+      "id": "integral-quotient",
+      "lean_fragment": "inductive Excedance910Relation : FreeAlgebra ℤ Bool → FreeAlgebra ℤ Bool → Prop\n  | ba : Excedance910Relation (FreeAlgebra.ι ℤ true * FreeAlgebra.ι ℤ false)\n      (FreeAlgebra.ι ℤ false * FreeAlgebra.ι ℤ true + FreeAlgebra.ι ℤ false + FreeAlgebra.ι ℤ true)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For nonnegative integers $m,n$, let $E(m,n)$ be the sum of all words containing exactly $m$ copies of $a$ and $n$ copies of $b$.",
+      "id": "word-sum",
+      "lean_fragment": "def excedance910WordsOfCounts (m n : ℕ) : Finset (List Bool) :=\n  (excedance910Words (m + n)).filter fun w => w.count false = m ∧ w.count true = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The entry $c^{m,n}_{i,j}$ of the excedance matrix $M(m,n)$ is the coefficient of $a^i b^j$ in the ordered basis expansion of $E(m,n)$.",
+      "id": "ordered-coefficients",
+      "lean_fragment": "noncomputable def excedance910Entries (r : Excedance910Rel) (h : Excedance910Respects r)\n    (m n : ℕ) (i : Fin (m + 1)) (j : Fin (n + 1)) : ℤ :=\n  (excedance910Normal r h (excedance910WordSum r m n)).coeff (excedance910Exponent i j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On $\\mathbb{Q}[s,t,X,Y]$ put $\\Delta_X f=f(s,t,X+1,Y)-f(s,t,X,Y)$ and $\\Delta_Y f=f(s,t,X,Y+1)-f(s,t,X,Y)$.",
+      "id": "unit-forward-differences",
+      "lean_fragment": "noncomputable def excedance910ShiftArg (v w : Bool) : Excedance910Poly R :=\n  if w = v then X w + 1 else X w\n\nnoncomputable def excedance910Shift (v : Bool) : Excedance910Poly R →ₐ[R] Excedance910Poly R :=\n  aeval (excedance910ShiftArg R v)\n\nnoncomputable def excedance910ShiftLinear (v : Bool) : Module.End R (Excedance910Poly R) :=\n  (excedance910Shift R v).toLinearMap\n\nnoncomputable def excedance910Delta (v : Bool) : Module.End R (Excedance910Poly R) :=\n  excedance910ShiftLinear R v - LinearMap.id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define\n$$\nD_{s,t} f=(sX+tY)f+\\frac{X+Y}{2}\\bigl(s\\Delta_Y f+t\\Delta_X f\\bigr).\n$$",
+      "id": "averaged-operator",
+      "lean_fragment": "noncomputable def excedance910Difference :\n    Module.End Excedance910Weight (Excedance910Poly Excedance910Weight) :=\n  LinearMap.mulLeft Excedance910Weight\n      (C (excedance910X ℚ) * excedance910X Excedance910Weight +\n        C (excedance910Y ℚ) * excedance910Y Excedance910Weight) +\n    (C (1 / 2 : ℚ) : Excedance910Weight) •\n      ((LinearMap.mulLeft Excedance910Weight\n          (excedance910X Excedance910Weight + excedance910Y Excedance910Weight)).comp\n        (excedance910X ℚ • excedance910Delta Excedance910Weight true +\n          excedance910Y ℚ • excedance910Delta Excedance910Weight false))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that every entry of every excedance matrix is given by\n$$\nc^{m,n}_{i,j}=[X^iY^j s^m t^n]\\,D_{s,t}^{\\,m+n}(1)\n\\qquad(0\\le i\\le m,\\ 0\\le j\\le n)?\n$$\nHere the brackets extract the coefficient of the indicated monomial.",
+      "id": "full-entry-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (m n : ℕ) (i : Fin (m + 1)) (j : Fin (n + 1)),\n    (excedance910Matrix m n i j : ℚ) = excedance910DifferenceEntry m n i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rows and columns start at zero, and $m=0$ or $n=0$ is allowed. The empty word is $1$. The shifts hold $s,t$ fixed, and the zeroth iterate is the identity. The integral entries are read in $\\mathbb{Q}$ in the coefficient identity.",
+      "id": "zero-and-scalar-conventions",
+      "lean_fragment": "noncomputable def excedance910DifferenceEntry (m n : ℕ)\n    (i : Fin (m + 1)) (j : Fin (n + 1)) : ℚ :=\n  (((excedance910Difference ^ (m + n)) 1).coeff (excedance910Exponent i j)).coeff\n    (excedance910Exponent m n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dd5751e06228be3d9baa06cd75b899661aed9221",
+  "reading": {
+    "en": {
+      "contribution": "The finite averaged two-difference construction in the frozen statement supplies one explicit coefficient for every entry. Its formalization represents the integral quotient by ordered monomials and compares their coefficients with iterates of a rational polynomial endomorphism.",
+      "credit": "Richard Ehrenborg, Alex Happ, Dustin Hedmark and Cyrus Hettle posed Question 9.10 in arXiv:1708.09804v1 (2017), following the quotient and matrix definitions in Section 8. Carlitz and Scoville gave an equivalent generating function in 1975. The fixed Trureturing archive provides the averaged difference construction and written proof, and the fixed Lean declaration matrix_entry covers the entire matrix.",
+      "motivation": "The one-variable box-polynomial difference formula determines the rightmost column of the excedance matrix. Question 9.10 asks for a two-variable coefficient description of the entire matrix, including the interior entries.",
+      "statement": "Let $a,b$ be the generators of $\\mathbb{Z}\\langle a,b\\rangle/(ba-ab-a-b)$. For nonnegative integers $m,n$, let $E(m,n)$ be the sum of all words containing exactly $m$ copies of $a$ and $n$ copies of $b$. The entry $c^{m,n}_{i,j}$ of the excedance matrix $M(m,n)$ is the coefficient of $a^i b^j$ in the ordered basis expansion of $E(m,n)$.\n\nOn $\\mathbb{Q}[s,t,X,Y]$ put $\\Delta_X f=f(s,t,X+1,Y)-f(s,t,X,Y)$ and $\\Delta_Y f=f(s,t,X,Y+1)-f(s,t,X,Y)$. Define\n$$\nD_{s,t} f=(sX+tY)f+\\frac{X+Y}{2}\\bigl(s\\Delta_Y f+t\\Delta_X f\\bigr).\n$$\nIs it true that every entry of every excedance matrix is given by\n$$\nc^{m,n}_{i,j}=[X^iY^j s^m t^n]\\,D_{s,t}^{\\,m+n}(1)\n\\qquad(0\\le i\\le m,\\ 0\\le j\\le n)?\n$$\nHere the brackets extract the coefficient of the indicated monomial.",
+      "title": "Two forward differences for the excedance matrix (Ehrenborg et al., Question 9.10)"
+    },
+    "zh": {
+      "contribution": "冻结稿采用档案登记的平均双差分算子给出所有矩阵项的有限系数公式。形式化通过有序单项式表示整数商代数，在有理多项式环中迭代差分算子并逐项比较系数。",
+      "credit": "Richard Ehrenborg、Alex Happ、Dustin Hedmark 与 Cyrus Hettle 于 2017 年的 arXiv:1708.09804v1 第 9.10 问提出此问题。Carlitz 与 Scoville 在 1975 年给出等价生成函数。固定 Trureturing 档案给出平均差分构造及书面证明，固定 Lean 声明 matrix_entry 证明全矩阵系数恒等式。",
+      "motivation": "论文的一元箱多项式差分公式给出超位矩阵的最右列。第 9.10 问希望用两种前向差分刻画整张矩阵，使得内部矩阵项也可以显式计算。",
+      "statement": "设 $a,b$ 是代数 $\\mathbb{Z}\\langle a,b\\rangle/(ba-ab-a-b)$ 的生成元。对任意非负整数 $m,n$，令 $E(m,n)$ 为恰含 $m$ 个 $a$ 和 $n$ 个 $b$ 的所有词之和。将 $E(m,n)$ 按有序基展开，其中 $a^i b^j$ 的系数 $c^{m,n}_{i,j}$ 是超位矩阵 $M(m,n)$ 的第 $(i,j)$ 项。\n\n在 $\\mathbb{Q}[s,t,X,Y]$ 上令 $\\Delta_X f=f(s,t,X+1,Y)-f(s,t,X,Y)$，$\\Delta_Y f=f(s,t,X,Y+1)-f(s,t,X,Y)$。定义\n$$\nD_{s,t} f=(sX+tY)f+\\frac{X+Y}{2}\\bigl(s\\Delta_Y f+t\\Delta_X f\\bigr).\n$$\n任意超位矩阵的每一项是否都满足\n$$\nc^{m,n}_{i,j}=[X^iY^j s^m t^n]\\,D_{s,t}^{\\,m+n}(1)\n\\qquad(0\\le i\\le m,\\ 0\\le j\\le n)?\n$$\n方括号表示提取指定单项式的系数。",
+      "title": "超位矩阵的二元前向差分公式（Ehrenborg 等，第 9.10 问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-084918-7043-EhrenborgHappHedmarkHettleExcedanceMatrixDifferences",
+  "review_scope": {
+    "boundary_cases": "Both dimensions can be zero or arbitrary natural numbers. Empty word evaluates to one, zero iterate is identity, and the respective finite types retain their zero endpoints and final endpoints.",
+    "correspondence": {
+      "conclusion": "The rational image of the integral entry equals the coefficient of the corresponding four-variable monomial in the averaged endomorphism iterated m+n times on one. The equality is affirmative and covers every entry.",
+      "correspondence": "Excedance910Relation and the word definitions implement the source quotient and exact word counts. Normal and Exponent extract ordered monomial coefficients; Difference implements the stated averaged operator; DifferenceEntry performs the two successive coefficient extractions. The universal equality is the exact frozen display.",
+      "definitions": "Equation (8.1) defines the integral quotient with relation ba=ab+a+b. Definition 8.1 and the preceding paragraphs define the complete word sum and ordered coefficients. The two rational polynomial differences are unit shifts less identity. The weight variables are the inner coefficient variables in the nested polynomial ring.",
+      "hypotheses": "Dimensions are arbitrary nonnegative integers and the index bounds are inclusive. The statement has no extra positivity, convergence or nonzero-denominator hypotheses. Rational coefficients allow the averaging factor.",
+      "reviewer": "site-review-C7HsMvitrb0Qsd18G_vHCbQSJO6fbuf2KRJdg9JyZxQ",
+      "scope": "The target is a concrete affirmative answer to the open-ended Question 9.10, with the specific operator attributed to the later archive. It covers the complete matrix, including both axes. Conjecture 9.8 on all minors and Question 9.11 on an injective map are independent source problems.",
+      "source_statement": "Question 9.10, printed/PDF p. 22, asks for a characterization of the entire excedance matrix via coefficients of polynomials obtained using the two differences, analogous to the one-variable rightmost-column description. The frozen statement chooses the explicit averaged construction recorded in the fixed archive as a full affirmative answer."
+    },
+    "dependencies": "The target imports Mathlib and contains the integral relation and all word and difference definitions. The registered fixed upstream matrix_entry and archived written argument are evidence for the same positive claim. The repair adds only noncomputable to the exponent definition and leaves its body and target proposition intact.",
+    "domains": "The source algebra is over ℤ and the normal-form symbols have integer coefficients. The difference side is a rational four-variable polynomial ring constructed as MvPolynomial Bool over MvPolynomial Bool ℚ. The dimensions are ℕ, rows Fin (m+1) and columns Fin (n+1).",
+    "nonvacuity": "The word sum contains at least the ordered word for every pair of dimensions, exponent extraction is total and each finite index type has at least one element. The relation-preserving action exists in the target itself.",
+    "preparer": "site-publication-dd5751e06228be3d9baa06cd75b899661aed9221",
+    "reviewer": "site-review-C7HsMvitrb0Qsd18G_vHCbQSJO6fbuf2KRJdg9JyZxQ",
+    "source_sha256": "88ca7b8b655b2d9c58512030a85dfe758dd064ee4a2c57a38a9bf097d080f9db",
+    "target_digest": "0b87cee24370732c29296bd0b13f60fb02f08c272a536ca38ae8db4d7b525c28"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Richard Ehrenborg",
+      "Alex Happ",
+      "Dustin Hedmark",
+      "Cyrus Hettle"
+    ],
+    "locator": "Question 9.10, printed p. 22 (PDF p. 22). The quotient is equation (8.1) on p. 18 and its matrix is Definition 8.1 on p. 19.",
+    "path": "README.md",
+    "prior_credit": "Ehrenborg, Happ, Hedmark and Hettle posed Question 9.10 and proved the one-variable rightmost-column formula in Theorem 2.6 and Proposition 8.4. Carlitz and Scoville gave an equivalent coefficient generating function in 1975. The fixed TrureTuring archive gives the averaged two-difference construction and a written proof. Its Lean theorem matrix_entry covers every admissible row and column for all nonnegative m and n.",
+    "revision": "dd5751e06228be3d9baa06cd75b899661aed9221",
+    "sha256": "88ca7b8b655b2d9c58512030a85dfe758dd064ee4a2c57a38a9bf097d080f9db"
+  },
+  "source_digest": "88ca7b8b655b2d9c58512030a85dfe758dd064ee4a2c57a38a9bf097d080f9db",
+  "sources": {
+    "README.md": {
+      "sha256": "88ca7b8b655b2d9c58512030a85dfe758dd064ee4a2c57a38a9bf097d080f9db"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.FreeAlgebra\nimport Mathlib.Algebra.RingQuot\nimport Mathlib.Algebra.MvPolynomial.Eval\nimport Mathlib.LinearAlgebra.Finsupp.LSum\nimport Mathlib.Data.Rat.Cast.Defs\nimport Mathlib.Tactic.Ring\n\n/- Definitions adapted from TrureTuring's ExcedanceMatrixDifferences.lean\n   at 1161e97e2525bf5f234321685d4420c8c52f30a4 (Apache-2.0). -/\n\nopen MvPolynomial\nopen scoped BigOperators\n\nvariable (R : Type*) [CommRing R]\n\nabbrev Excedance910Poly := MvPolynomial Bool R\nnoncomputable abbrev excedance910X : Excedance910Poly R := X false\nnoncomputable abbrev excedance910Y : Excedance910Poly R := X true\n\nnoncomputable def excedance910ShiftArg (v w : Bool) : Excedance910Poly R :=\n  if w = v then X w + 1 else X w\n\nnoncomputable def excedance910Shift (v : Bool) : Excedance910Poly R →ₐ[R] Excedance910Poly R :=\n  aeval (excedance910ShiftArg R v)\n\nnoncomputable def excedance910ShiftLinear (v : Bool) : Module.End R (Excedance910Poly R) :=\n  (excedance910Shift R v).toLinearMap\n\nnoncomputable def excedance910Delta (v : Bool) : Module.End R (Excedance910Poly R) :=\n  excedance910ShiftLinear R v - LinearMap.id\n\n-- Left multiplication on the symbols for the ordered monomials.\nnoncomputable def excedance910Left (v : Bool) : Module.End R (Excedance910Poly R) :=\n  match v with\n  | false => LinearMap.mulLeft R (excedance910X R)\n  | true =>\n      LinearMap.mulLeft R (excedance910Y R) +\n        (LinearMap.mulLeft R (excedance910X R + excedance910Y R)).comp (excedance910Delta R false)\n\nprivate theorem excedance910LeftA (p : Excedance910Poly R) :\n    excedance910Left R false p = excedance910X R * p := rfl\n\nprivate theorem excedance910LeftB (p : Excedance910Poly R) :\n    excedance910Left R true p =\n      excedance910Y R * p +\n        (excedance910X R + excedance910Y R) * (excedance910Shift R false p - p) := rfl\n\ntheorem excedance910LeftRelation :\n    excedance910Left R true * excedance910Left R false =\n      excedance910Left R false * excedance910Left R true +\n        excedance910Left R false + excedance910Left R true := by\n  apply LinearMap.ext\n  intro p\n  simp only [Module.End.mul_apply, LinearMap.add_apply, excedance910LeftA, excedance910LeftB,\n    map_mul]\n  rw [show excedance910Shift R false (excedance910X R) = excedance910X R + 1 by\n    simp [excedance910Shift, excedance910ShiftArg]]\n  ring\n\nabbrev Excedance910Rel := FreeAlgebra ℤ Bool → FreeAlgebra ℤ Bool → Prop\n\n-- The single relation in the integral excedance algebra.\ninductive Excedance910Relation : FreeAlgebra ℤ Bool → FreeAlgebra ℤ Bool → Prop\n  | ba : Excedance910Relation (FreeAlgebra.ι ℤ true * FreeAlgebra.ι ℤ false)\n      (FreeAlgebra.ι ℤ false * FreeAlgebra.ι ℤ true + FreeAlgebra.ι ℤ false + FreeAlgebra.ι ℤ true)\n\ndef Excedance910Respects (r : Excedance910Rel) : Prop :=\n  ∀ p q, r p q →\n    FreeAlgebra.lift ℤ (excedance910Left ℤ) p = FreeAlgebra.lift ℤ (excedance910Left ℤ) q\n\ntheorem excedance910RespectsRelation : Excedance910Respects Excedance910Relation := by\n  intro p q h\n  cases h\n  simpa only [map_mul, map_add, FreeAlgebra.lift_ι_apply] using excedance910LeftRelation ℤ\n\nnoncomputable def excedance910Generator (r : Excedance910Rel) (v : Bool) : RingQuot r :=\n  RingQuot.mkAlgHom ℤ r (FreeAlgebra.ι ℤ v)\n\nnoncomputable def excedance910Action (r : Excedance910Rel) (h : Excedance910Respects r) :\n    RingQuot r →ₐ[ℤ] Module.End ℤ (Excedance910Poly ℤ) :=\n  RingQuot.liftAlgHom ℤ ⟨FreeAlgebra.lift ℤ (excedance910Left ℤ), h⟩\n\n-- Apply the quotient action to 1 to read the ordered polynomial.\nnoncomputable def excedance910Normal (r : Excedance910Rel) (h : Excedance910Respects r) :\n    RingQuot r →ₗ[ℤ] Excedance910Poly ℤ :=\n  (LinearMap.applyₗ (1 : Excedance910Poly ℤ)).comp (excedance910Action r h).toLinearMap\n\ndef excedance910Words : ℕ → Finset (List Bool)\n  | 0 => {[]}\n  | k + 1 => (excedance910Words k).image (false :: ·) ∪ (excedance910Words k).image (true :: ·)\n\ndef excedance910WordsOfCounts (m n : ℕ) : Finset (List Bool) :=\n  (excedance910Words (m + n)).filter fun w => w.count false = m ∧ w.count true = n\n\nnoncomputable def excedance910EvalWord (r : Excedance910Rel) : List Bool → RingQuot r\n  | [] => 1\n  | v :: w => excedance910Generator r v * excedance910EvalWord r w\n\nnoncomputable def excedance910WordSum (r : Excedance910Rel) (m n : ℕ) : RingQuot r :=\n  ∑ w ∈ excedance910WordsOfCounts m n, excedance910EvalWord r w\n\nnoncomputable def excedance910Exponent (i j : ℕ) : Bool →₀ ℕ :=\n  Finsupp.single false i + Finsupp.single true j\n\nnoncomputable def excedance910Entries (r : Excedance910Rel) (h : Excedance910Respects r)\n    (m n : ℕ) (i : Fin (m + 1)) (j : Fin (n + 1)) : ℤ :=\n  (excedance910Normal r h (excedance910WordSum r m n)).coeff (excedance910Exponent i j)\n\nnoncomputable def excedance910Matrix (m n : ℕ) (i : Fin (m + 1)) (j : Fin (n + 1)) : ℤ :=\n  excedance910Entries Excedance910Relation excedance910RespectsRelation m n i j\n\nabbrev Excedance910Weight := Excedance910Poly ℚ\n\n-- The outer variables are X and Y. The coefficients are polynomials in s and t.\nnoncomputable def excedance910Difference :\n    Module.End Excedance910Weight (Excedance910Poly Excedance910Weight) :=\n  LinearMap.mulLeft Excedance910Weight\n      (C (excedance910X ℚ) * excedance910X Excedance910Weight +\n        C (excedance910Y ℚ) * excedance910Y Excedance910Weight) +\n    (C (1 / 2 : ℚ) : Excedance910Weight) •\n      ((LinearMap.mulLeft Excedance910Weight\n          (excedance910X Excedance910Weight + excedance910Y Excedance910Weight)).comp\n        (excedance910X ℚ • excedance910Delta Excedance910Weight true +\n          excedance910Y ℚ • excedance910Delta Excedance910Weight false))\n\nnoncomputable def excedance910DifferenceEntry (m n : ℕ)\n    (i : Fin (m + 1)) (j : Fin (n + 1)) : ℚ :=\n  (((excedance910Difference ^ (m + n)) 1).coeff (excedance910Exponent i j)).coeff\n    (excedance910Exponent m n)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m n : ℕ) (i : Fin (m + 1)) (j : Fin (n + 1)),\n    (excedance910Matrix m n i j : ℚ) = excedance910DifferenceEntry m n i j\n",
+    "state": "preparing",
+    "target_digest": "0b87cee24370732c29296bd0b13f60fb02f08c272a536ca38ae8db4d7b525c28"
+  },
+  "target_id": "proposition"
+}

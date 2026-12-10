@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quotient is unital, so the empty word is meaningful, including the case when both letter counts are zero.",
+      "clause": "integral-quotient",
+      "conclusion": "The quotient is the excedance algebra in the original paper and is the algebra used to define every left-hand matrix entry.",
+      "definitions": "The two Boolean generators false and true represent a and b respectively. RingQuot imposes ba = ab + a + b, exactly equation (8.1).",
+      "dependencies": "The construction uses FreeAlgebra, RingQuot and the relation-preserving action. The integer normal form is defined before the rational comparison.",
+      "hypotheses": "The relation is imposed by a single generating pair on the free associative algebra over the integers. There is no commutativity hypothesis on its generators.",
+      "nonvacuity": "The quotient action respects the relation on the polynomial module and the ordered words act faithfully on the constant one as distinct monomials.",
+      "quantifiers": "The quotient is fixed over the integers for every pair of natural dimensions and every admissible row and column.",
+      "scope_and_credit": "Equation (8.1), printed page 18, specifies the algebra. The originating authors credit Clark and Ehrenborg for its introduction in 2013.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero the recursive set contains the empty list alone. When one count is zero there is only one word, the power of the other generator.",
+      "clause": "word-sum",
+      "conclusion": "The sum in the quotient therefore equals the paper’s E(m,n) on page 18, with neither binomial normalization nor a multiplicity correction.",
+      "definitions": "The recursive finite set of Boolean lists enumerates all words of the prescribed length. The filter imposes exact letter counts. EvalWord multiplies the corresponding generators and WordSum sums each distinct word once.",
+      "dependencies": "The finite-set recursion, the list count filter, the generator evaluation and the finite sum in the quotient define the input algebra element.",
+      "hypotheses": "The two exact counts constrain only which words enter the sum and impose no extra hypotheses on dimensions or matrix entries.",
+      "nonvacuity": "There is at least one word for every pair of counts, represented by m consecutive false entries and n consecutive true entries.",
+      "quantifiers": "The two dimensions range independently over all natural numbers, including zero. The filter tests both counts for every word of length m+n.",
+      "scope_and_credit": "The source on page 18 introduces E(m,n) and gives six different words for E(2,2). This is an input definition for Q9.10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both row and column start at zero and include the last row m and the last column n. When m=n=0 there is a single entry with indices zero.",
+      "clause": "ordered-coefficients",
+      "conclusion": "Integral coefficient extraction from the normal image of the word sum recovers precisely the ordered-basis coefficient defined on page 19.",
+      "definitions": "The quotient action on one transports ordered a^i b^j to X^i Y^j: the false generator acts as multiplication by X and true acts as multiplication by Y plus the X-difference term, which vanishes on powers of Y alone. The exponent is false↦i and true↦j.",
+      "dependencies": "The normal map composes the quotient action with evaluation at the unit polynomial. Coeff uses the exponent finitely supported at the two Boolean indices.",
+      "hypotheses": "The relation-preservation proof is supplied by excedance910RespectsRelation. The final matrix is evaluated with that fixed relation, so there is no uninstantiated premise on the entries.",
+      "nonvacuity": "The standard ordered basis is specified by the authors, and the archived normal-form argument establishes it. Its transported monomials are distinct and the constituent dimensions are always nonempty.",
+      "quantifiers": "For every m,n, the row index runs through Fin (m+1) and the column index through Fin (n+1), giving exactly the matrix dimensions in Definition 8.1.",
+      "scope_and_credit": "Definition 8.1, printed page 19, supplies the exact matrix. The archival route implements its ordered-basis interpretation for the later affirmative answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On constants, the difference is zero. The same formulas hold for polynomials independent of one of the variables, including axis cases.",
+      "clause": "unit-forward-differences",
+      "conclusion": "The false difference represents Δ_X and the true difference represents Δ_Y, with the shift-minus-original sign and unit size required by the frozen display.",
+      "definitions": "The selected outer Boolean variable is increased by one and the other outer variable stays fixed. Subtracting identity gives the forward difference in that variable.",
+      "dependencies": "The construction uses the MvPolynomial evaluation homomorphism and its linear map over the coefficient ring; subtraction is the difference of endomorphisms.",
+      "hypotheses": "The weight variables s and t are in the coefficient ring, hence are fixed by aeval and the resulting linear map. There is no restriction to particular polynomial degrees.",
+      "nonvacuity": "The two maps are defined on the whole polynomial module, including 1 and all monomials, with no condition requiring nonconstant inputs.",
+      "quantifiers": "The difference maps are defined on every polynomial over the coefficient ring, and the target specializes the coefficient ring to the rational weight polynomials.",
+      "scope_and_credit": "Theorem 2.6 gives the single-variable forward difference. Question 9.10 asks for both variables, and the archive specifies the two unit shifts used in this witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Applied to the constant one, the difference summand vanishes and the result is sX+tY. The zeroth power of the endomorphism is the identity.",
+      "clause": "averaged-operator",
+      "conclusion": "The Lean endomorphism is exactly the displayed averaged two-difference operator, including the cross-pairing of weights and differences and the order of composition.",
+      "definitions": "The two C embeddings provide the weights s and t in the multiplication term sX+tY. The second term applies s times Delta true and t times Delta false before multiplication by X+Y, then scales by one half.",
+      "dependencies": "The nested MvPolynomial ring identifies the inner variables as s,t, the outer variables as X,Y. Scalar multiplication, composition and addition of linear endomorphisms supply the expression.",
+      "hypotheses": "The coefficient ring has rational scalars, so the factor one half is defined. The shifts leave the coefficient ring unchanged and both differences use unit increments.",
+      "nonvacuity": "The endomorphism is total on the polynomial module, and its iterates exist for all nonnegative integers without analytic or convergence hypotheses.",
+      "quantifiers": "The operator acts on arbitrary polynomials in the two outer variables with coefficient ring the rational polynomial ring in the two weight variables.",
+      "scope_and_credit": "This explicit formula is the affirmative construction in the archived Normal forms and finite-difference operator section. The 2017 authors asked for a characterization without prescribing this operator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When either dimension is zero the complete corresponding row or column is still included. For m=n=0 both indexes are zero and the polynomial is 1 by the zeroth iterate.",
+      "clause": "full-entry-identity",
+      "conclusion": "The equality compares the original matrix entry with the specified coefficient after m+n iterations, with no factorial multiplier. It gives a finite explicit value for every entry, including interior entries.",
+      "definitions": "DifferenceEntry raises the averaged endomorphism to m+n, evaluates it at 1, extracts the outer exponents i,j, then the inner exponents m,n. These are the four exponents of the monomial in the display.",
+      "dependencies": "The left-hand side is defined through the fixed integral quotient and ordered normal form. The right-hand side is the independently specified rational difference operator and nested coefficient extraction.",
+      "hypotheses": "The target requires only the natural indices with their finite ranges and converts the integral matrix entry into the rationals for the comparison.",
+      "nonvacuity": "Each finite index type has a zero element for every natural dimension, so the universal equality has actual entries for every m,n.",
+      "quantifiers": "All natural pairs m,n and all admissible rows and columns are universally quantified. Fin (m+1) and Fin (n+1) represent the inclusive bounds exactly.",
+      "scope_and_credit": "Question 9.10 asks whether the whole matrix can be characterized by such polynomial coefficients. The displayed identity is the particular full affirmative answer given by the archive and its fixed matrix_entry declaration; it covers all dimensions, with no claim of uniqueness of the operator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word evaluates to one and exponent zero selects its constant coefficient. A zero-dimensional row or column remains part of the matrix.",
+      "clause": "zero-and-scalar-conventions",
+      "conclusion": "Extracting outer and then inner coefficients matches the single four-variable coefficient, retaining all listed conventions and not introducing extra scale factors.",
+      "definitions": "The powers are powers in the module endomorphism monoid; their action on the scalar polynomial one matches iterating the displayed difference operator.",
+      "dependencies": "The definitions of Words, EvalWord, DifferenceEntry and the target use natural recursion, the multiplicative unit, endomorphism powers and scalar coercion.",
+      "hypotheses": "The nested coefficient extraction returns a rational number. The comparison in wishpool_target_prop explicitly coerces the integer entry to ℚ.",
+      "nonvacuity": "All indexed entries exist as integer and rational values, including the axes and the singleton (0,0) matrix.",
+      "quantifiers": "Natural dimensions are unrestricted and admissible row and column indices include zero; the entry definition is meaningful for each pair.",
+      "scope_and_credit": "These conventions make explicit the source’s ordered basis and matrix indexing. They are also stated in the frozen assumptions and correspond to the archived answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "93d5210e4011958b74e21cba5b9eb35d1ca2d2e299eb8c27b9dd58bc6ff5eb27",
+  "repository": "lean4human/L4H-20261210-084918-7043-EhrenborgHappHedmarkHettleExcedanceMatrixDifferences",
+  "reviewer_operation": "site-review-C7HsMvitrb0Qsd18G_vHCbQSJO6fbuf2KRJdg9JyZxQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original source is the 2017 external question by Ehrenborg, Happ, Hedmark and Hettle. Its equation (8.1) and Definition 8.1 specify the complete integral matrix; Question 9.10 asks for an explicit characterization using both differences. The archived affirmative construction is sufficiently general to answer that question through a single coefficient extraction for every legal index and every pair of nonnegative dimensions. The frozen statement identifies the specific construction and credit separately from the original open question. Its bilingual display, boundary conventions, rational cast, and all quantifiers correspond to the frozen Lean definitions and target. The only byte change from the preceding target is the noncomputable modifier on the exponent definition.",
+  "source_digest": "88ca7b8b655b2d9c58512030a85dfe758dd064ee4a2c57a38a9bf097d080f9db",
+  "target_id": "proposition"
+}
