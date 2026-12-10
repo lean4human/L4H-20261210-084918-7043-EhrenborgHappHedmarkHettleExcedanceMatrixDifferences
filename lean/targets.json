@@ -24,6 +24,30 @@
           "value": "有限次迭代两个单位前向差分，即可取得每个有序单项式的系数，包括最右列以外的矩阵项。"
         }
       },
+      "review": {
+        "boundary_cases": "Both axes and the common zero case belong to the natural-number domain. At the origin the word sum is the empty word and the zeroth iterate is the identity. Every row and column endpoint is included.",
+        "correspondence": {
+          "conclusion": "For every admissible row and column, the integer matrix entry cast to the rationals equals the coefficient with exponents i, j, m, n in the compositional iterate of order m+n applied to one.",
+          "correspondence": "The quotient, ordered monomials, count-filtered word sum, outer polynomial shifts and nested coefficient extraction implement the mathematical objects and the displayed equality.",
+          "definitions": "Equation (8.1) and Definition 8.1 define the integral quotient and its ordered coefficients. Section 2 defines the forward difference as a unit shift minus the identity. The fixed TrureTuring archive specifies the averaged operator.",
+          "hypotheses": "The word counts are arbitrary natural numbers. Rows and columns range from zero through the corresponding count, and the weight variables are fixed by both shifts.",
+          "reviewer": "site-review-7ESqsDjD_l140JYgLBG4K761WUntZ_SozBJM4FD71IQ",
+          "scope": "The frozen equality specifies a concrete affirmative answer to the full request of Question 9.10. The original question gives the problem and its rightmost-column precedent. The averaged formula comes from the fixed TrureTuring answer.",
+          "source_statement": "Question 9.10 on page 22 asks for all matrix entries as polynomial coefficients obtained using two difference operators, extending the one-variable description of the rightmost column."
+        },
+        "dependencies": "The source definitions are equation (8.1), Definition 8.1 and the unit shift in Section 2. The rightmost-column precedent is Theorem 2.6 with Proposition 8.4. The fixed TrureTuring archive gives the averaged operator and the full coefficient identity.",
+        "domains": "The quotient and word coefficients are integral. The averaged operator acts on polynomials in X and Y over rational polynomials in s and t. The final equality is rational.",
+        "evidence": {
+          "audit_sha256": "a56d31761936c6cee324646a6e215b5fb3df4c6aeeea1acdbded9e86b645c8cd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c66250a57d7a9d0a38a3c0e6b179f38b171fe56f44967f855c100661b1af6ff6"
+        },
+        "nonvacuity": "Every dimension pair admits index zero in both finite types. The origin gives a one-by-one matrix, and Example 8.2 supplies a three-by-three matrix with entries outside the distinguished last column.",
+        "preparer": "site-publication-913c93534bf4772c367a42674cc03fd378d54b01",
+        "reviewer": "site-review-7ESqsDjD_l140JYgLBG4K761WUntZ_SozBJM4FD71IQ",
+        "source_sha256": "ad806a5435bd73dec538bfe6bdf08e1fe7fe5fb4e517066bc9e2c3ffd7335704",
+        "target_digest": "17aae06330d38bdcbad396ea8a48e5fdf430ce24ed6df63a026cea5f58528b4f"
+      },
       "source": {
         "authors": [
           "Richard Ehrenborg",
@@ -37,7 +61,7 @@
         "revision": "913c93534bf4772c367a42674cc03fd378d54b01",
         "sha256": "ad806a5435bd73dec538bfe6bdf08e1fe7fe5fb4e517066bc9e2c3ffd7335704"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "17aae06330d38bdcbad396ea8a48e5fdf430ce24ed6df63a026cea5f58528b4f"
     }
   }
