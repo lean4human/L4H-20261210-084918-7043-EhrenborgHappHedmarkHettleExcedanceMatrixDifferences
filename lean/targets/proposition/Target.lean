@@ -99,7 +99,7 @@ noncomputable def excedance910EvalWord (r : Excedance910Rel) : List Bool → Rin
 noncomputable def excedance910WordSum (r : Excedance910Rel) (m n : ℕ) : RingQuot r :=
   ∑ w ∈ excedance910WordsOfCounts m n, excedance910EvalWord r w
 
-def excedance910Exponent (i j : ℕ) : Bool →₀ ℕ :=
+noncomputable def excedance910Exponent (i j : ℕ) : Bool →₀ ℕ :=
   Finsupp.single false i + Finsupp.single true j
 
 noncomputable def excedance910Entries (r : Excedance910Rel) (h : Excedance910Respects r)
