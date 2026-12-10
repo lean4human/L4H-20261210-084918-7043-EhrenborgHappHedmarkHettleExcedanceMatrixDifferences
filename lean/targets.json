@@ -34,11 +34,11 @@
         "locator": "Question 9.10, printed p. 22 (PDF p. 22). The quotient is equation (8.1) on p. 18 and its matrix is Definition 8.1 on p. 19.",
         "path": "README.md",
         "prior_credit": "Ehrenborg, Happ, Hedmark and Hettle posed Question 9.10 and proved the one-variable rightmost-column formula in Theorem 2.6 and Proposition 8.4. Carlitz and Scoville gave an equivalent coefficient generating function in 1975. The fixed TrureTuring archive gives the averaged two-difference construction and a written proof. Its Lean theorem matrix_entry covers every admissible row and column for all nonnegative m and n.",
-        "revision": "913c93534bf4772c367a42674cc03fd378d54b01",
-        "sha256": "ad806a5435bd73dec538bfe6bdf08e1fe7fe5fb4e517066bc9e2c3ffd7335704"
+        "revision": "dd5751e06228be3d9baa06cd75b899661aed9221",
+        "sha256": "88ca7b8b655b2d9c58512030a85dfe758dd064ee4a2c57a38a9bf097d080f9db"
       },
       "state": "preparing",
-      "target_digest": "17aae06330d38bdcbad396ea8a48e5fdf430ce24ed6df63a026cea5f58528b4f"
+      "target_digest": "0b87cee24370732c29296bd0b13f60fb02f08c272a536ca38ae8db4d7b525c28"
     }
   }
 }
