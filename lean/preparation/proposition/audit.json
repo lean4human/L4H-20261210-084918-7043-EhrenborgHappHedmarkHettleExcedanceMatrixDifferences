@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quotient retains its unit, which is the value assigned to the empty list in the word evaluation.",
+      "clause": "integral-quotient",
+      "conclusion": "The Lean quotient identifies ba with ab+a+b, exactly the relation of equation (8.1).",
+      "definitions": "False denotes a and true denotes b. The integral free algebra identifies the true-false product with the false-true product plus both generators.",
+      "dependencies": "The operator identity excedance910LeftRelation gives the compatibility needed for RingQuot.liftAlgHom.",
+      "hypotheses": "The coefficient ring at this stage is the integers and the relation is imposed by the algebra quotient.",
+      "nonvacuity": "The action on integral polynomials sends the unit applied to one to the constant one, so the quotient used for coefficient extraction has a nonzero unit.",
+      "quantifiers": "The quotient relation applies to products of the two generators and hence to its consequences throughout the algebra.",
+      "scope_and_credit": "The quotient is the algebra recalled in equation (8.1) on page 18, where the authors credit Clark and Ehrenborg with its introduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When one count is zero there is a single pure-letter word, and the pair of zero counts selects the empty word with value one.",
+      "clause": "word-sum",
+      "conclusion": "The filtered word sum is E(m,n) of page 18, with coefficient one for each distinct word before quotient evaluation.",
+      "definitions": "The finite sets enumerate Boolean lists by prepending either letter. The count filter then selects the words whose false count is m and true count is n.",
+      "dependencies": "The sum uses the quotient generators from the preceding clause and the list counts of the two Boolean constructors.",
+      "hypotheses": "The two counts determine total length m+n and word evaluation multiplies letters in the listed order in the quotient.",
+      "nonvacuity": "For each pair of counts, the ordered word of m copies of a followed by n copies of b is in the filter.",
+      "quantifiers": "All natural m and n are permitted. The finite sum ranges over all words with exactly those two letter counts.",
+      "scope_and_credit": "The authors define this sum on page 18 immediately after equation (8.1). Their E notation in Question 9.11 refers to a set of words.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent map includes zero in either coordinate, and both finite bounds include the last row and column.",
+      "clause": "ordered-coefficients",
+      "conclusion": "The coefficient of the index pair in the resulting ordered polynomial is the integer matrix entry in Definition 8.1.",
+      "definitions": "The integral action followed by evaluation at one sends the ordered monomial a to the i times b to the j to the polynomial monomial X to the i times Y to the j.",
+      "dependencies": "The quotient action fixes the ordered exponent convention via evaluation at one. The archive explains the ordered basis and the action on those monomials.",
+      "hypotheses": "The word sum is computed in the single-relation quotient. Its normal form is read over the integers with false tracking a and true tracking b.",
+      "nonvacuity": "Example 8.2 on page 19 gives a three-by-three matrix and an ordered expansion whose mixed term has coefficient fourteen.",
+      "quantifiers": "For each natural m and n, Fin(m+1) and Fin(n+1) enumerate exactly the allowed row and column indices, including both endpoints.",
+      "scope_and_credit": "Definition 8.1 defines every ordered coefficient. Proposition 8.4 identifies the last column with the box polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shift leaves the constants fixed, and subtracting the identity sends a polynomial constant in the shifted variable to zero.",
+      "clause": "forward-shifts",
+      "conclusion": "The two Lean difference maps agree with the displayed forward differences in X and Y, respectively.",
+      "definitions": "False selects X and true selects Y. Each map substitutes the selected variable plus one and subtracts the original polynomial.",
+      "dependencies": "Section 2 on page 3 gives the shift-minus-identity convention, and the fixed archive specifies the X and Y versions.",
+      "hypotheses": "The substitutions are algebra homomorphisms over the coefficient ring, so both weight variables s and t are fixed.",
+      "nonvacuity": "For a selected variable itself the corresponding unit difference is one. The other difference sends that variable to zero.",
+      "quantifiers": "The two maps act on any polynomial in the outer variables with coefficient ring the rational weight polynomials.",
+      "scope_and_credit": "The original paper supplies the univariate convention. The coordinatewise extension is the one used in the fixed TrureTuring construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On one both difference terms vanish, so the first iterate is the polynomial sX+tY. The zero iterate is the identity.",
+      "clause": "averaged-operator",
+      "conclusion": "The Lean endomorphism is the displayed D operator with the same crossed shift variables, order of application and scalar factor.",
+      "definitions": "The multiplication part is sX+tY. The correction applies s times the Y difference plus t times the X difference, then multiplies by X+Y and scales by one half.",
+      "dependencies": "The composition uses the two forward-shift maps and multiplication on the outer polynomial ring over the central weights.",
+      "hypotheses": "The rational coefficient ring supplies the scalar one half. Both shifts leave its s and t polynomials fixed.",
+      "nonvacuity": "Both variables contribute to the operator, and each crossed shift is a genuine nonzero endomorphism.",
+      "quantifiers": "The averaged endomorphism acts on every polynomial over the rational polynomial ring in the weight variables.",
+      "scope_and_credit": "The averaged formula is from the TrureTuring archive, Route, Normal forms and the finite-difference operator. Question 9.10 asks for this kind of description.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=n=0 both index types have one element, and the coefficient sought is the constant coefficient of the constant one.",
+      "clause": "all-entries",
+      "conclusion": "Every admissible ordered coefficient equals the displayed coefficient of the iterate of order m+n. The frozen proposition asserts the affirmative identity.",
+      "definitions": "The endomorphism power is iterated composition on one. The outer coefficient selects X and Y exponents i and j, and the inner coefficient selects s and t exponents m and n.",
+      "dependencies": "The two sides use the integral entry definition and the rational averaged operator. The nested extraction implements the single monomial coefficient without an extra factorial.",
+      "hypotheses": "The integer entry is cast to the rationals. The only index constraints are membership in the two finite ranges.",
+      "nonvacuity": "Every matrix has admissible entries and the positive count example on page 19 tests multiple rows and columns.",
+      "quantifiers": "The final proposition universally quantifies over all natural m and n and all rows and columns in the corresponding finite ranges.",
+      "scope_and_credit": "Page 22 asks for the entire matrix, including other columns. The fixed TrureTuring declaration matrix_entry supplies the affirmative equality with these quantifiers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the axes the word sum has a single ordered monomial. At the origin both sides extract coefficient one from the unit.",
+      "clause": "conventions",
+      "conclusion": "The frozen assumptions are reflected in the domains, empty word case, coefficient-ring choice and rational cast in Lean.",
+      "definitions": "The empty list evaluates to one, operator powers compose endomorphisms, and the outer polynomial coefficient ring consists of rational polynomials in s and t.",
+      "dependencies": "The empty word uses the quotient unit. The shifts are linear over the weight coefficient ring, and the zeroth endomorphism power is the identity.",
+      "hypotheses": "The prose states the indexing, scalar and shift conventions used to interpret the universal equation.",
+      "nonvacuity": "Fin(m+1) and Fin(n+1) are inhabited for each natural dimension pair, including the origin.",
+      "quantifiers": "The natural domains and finite index types include both zero counts, single-letter axes and all admitted row and column endpoints.",
+      "scope_and_credit": "Definition 8.1 gives the zero-based indexing, and the fixed archive states the zero-count conventions and the rational averaging.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c66250a57d7a9d0a38a3c0e6b179f38b171fe56f44967f855c100661b1af6ff6",
+  "repository": "lean4human/L4H-20261210-084918-7043-EhrenborgHappHedmarkHettleExcedanceMatrixDifferences",
+  "reviewer_operation": "site-review-7ESqsDjD_l140JYgLBG4K761WUntZ_SozBJM4FD71IQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions account for both source objects in Section 8, the forward-difference convention in Section 2, and the request in Question 9.10 for all entries as coefficients obtained with two differences. The quotient, count-filtered word sum, ordered entry, two shifts, exact averaged operator and universal coefficient identity each have a frozen source and Lean anchor. The explicit operator supplies a witness to the question as asked. Natural dimension counts include the empty case and both axes, and the finite index types include every row and column. The page 4 and page 19 results describe the rightmost column. The fixed TrureTuring result supplies the full equality.",
+  "source_digest": "ad806a5435bd73dec538bfe6bdf08e1fe7fe5fb4e517066bc9e2c3ffd7335704",
+  "target_id": "proposition"
+}
