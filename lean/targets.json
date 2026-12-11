@@ -24,6 +24,30 @@
           "value": "有限次迭代两个单位前向差分，即可取得每个有序单项式的系数，包括最右列以外的矩阵项。"
         }
       },
+      "review": {
+        "boundary_cases": "Both dimensions can be zero or arbitrary natural numbers. Empty word evaluates to one, zero iterate is identity, and the respective finite types retain their zero endpoints and final endpoints.",
+        "correspondence": {
+          "conclusion": "The rational image of the integral entry equals the coefficient of the corresponding four-variable monomial in the averaged endomorphism iterated m+n times on one. The equality is affirmative and covers every entry.",
+          "correspondence": "Excedance910Relation and the word definitions implement the source quotient and exact word counts. Normal and Exponent extract ordered monomial coefficients; Difference implements the stated averaged operator; DifferenceEntry performs the two successive coefficient extractions. The universal equality is the exact frozen display.",
+          "definitions": "Equation (8.1) defines the integral quotient with relation ba=ab+a+b. Definition 8.1 and the preceding paragraphs define the complete word sum and ordered coefficients. The two rational polynomial differences are unit shifts less identity. The weight variables are the inner coefficient variables in the nested polynomial ring.",
+          "hypotheses": "Dimensions are arbitrary nonnegative integers and the index bounds are inclusive. The statement has no extra positivity, convergence or nonzero-denominator hypotheses. Rational coefficients allow the averaging factor.",
+          "reviewer": "site-review-C7HsMvitrb0Qsd18G_vHCbQSJO6fbuf2KRJdg9JyZxQ",
+          "scope": "The target is a concrete affirmative answer to the open-ended Question 9.10, with the specific operator attributed to the later archive. It covers the complete matrix, including both axes. Conjecture 9.8 on all minors and Question 9.11 on an injective map are independent source problems.",
+          "source_statement": "Question 9.10, printed/PDF p. 22, asks for a characterization of the entire excedance matrix via coefficients of polynomials obtained using the two differences, analogous to the one-variable rightmost-column description. The frozen statement chooses the explicit averaged construction recorded in the fixed archive as a full affirmative answer."
+        },
+        "dependencies": "The target imports Mathlib and contains the integral relation and all word and difference definitions. The registered fixed upstream matrix_entry and archived written argument are evidence for the same positive claim. The repair adds only noncomputable to the exponent definition and leaves its body and target proposition intact.",
+        "domains": "The source algebra is over ℤ and the normal-form symbols have integer coefficients. The difference side is a rational four-variable polynomial ring constructed as MvPolynomial Bool over MvPolynomial Bool ℚ. The dimensions are ℕ, rows Fin (m+1) and columns Fin (n+1).",
+        "evidence": {
+          "audit_sha256": "e8d368a5670b52217ce1f3a74a9d7b035300146881ad9f307934f755d4b1a3b2",
+          "owner_pull_request": 2,
+          "proposal_sha256": "93d5210e4011958b74e21cba5b9eb35d1ca2d2e299eb8c27b9dd58bc6ff5eb27"
+        },
+        "nonvacuity": "The word sum contains at least the ordered word for every pair of dimensions, exponent extraction is total and each finite index type has at least one element. The relation-preserving action exists in the target itself.",
+        "preparer": "site-publication-dd5751e06228be3d9baa06cd75b899661aed9221",
+        "reviewer": "site-review-C7HsMvitrb0Qsd18G_vHCbQSJO6fbuf2KRJdg9JyZxQ",
+        "source_sha256": "88ca7b8b655b2d9c58512030a85dfe758dd064ee4a2c57a38a9bf097d080f9db",
+        "target_digest": "0b87cee24370732c29296bd0b13f60fb02f08c272a536ca38ae8db4d7b525c28"
+      },
       "source": {
         "authors": [
           "Richard Ehrenborg",
@@ -37,7 +61,7 @@
         "revision": "dd5751e06228be3d9baa06cd75b899661aed9221",
         "sha256": "88ca7b8b655b2d9c58512030a85dfe758dd064ee4a2c57a38a9bf097d080f9db"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0b87cee24370732c29296bd0b13f60fb02f08c272a536ca38ae8db4d7b525c28"
     }
   }
